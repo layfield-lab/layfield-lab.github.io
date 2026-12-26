@@ -1,36 +1,37 @@
-    <section class="page-head">
+    <section class="page-head research-head">
       <div class="wrap">
-        <div class="eyebrow">Research</div>
-        <h1>What we work on</h1>
-        <p class="lead">Five areas, one approach: build careful computational models, test them against experiment where we can, and share the tools.</p>
+        <h1>Research</h1>
         <fieldset class="level-picker" id="level-picker">
-          <legend>Match the descriptions to the last chemistry course you finished</legend>
+          <legend>Choose a chemistry course</legend>
+          <p class="hint">The descriptions below use terms from the course you select. You can switch at any time.</p>
           <div class="level-options">
-            <label><input type="radio" name="level" value="gen"> General chemistry</label>
-            <label><input type="radio" name="level" value="orgo" checked> Organic chemistry</label>
+            <label><input type="radio" name="level" value="gen" checked> General chemistry</label>
+            <label><input type="radio" name="level" value="orgo"> Organic chemistry</label>
             <label><input type="radio" name="level" value="biochem"> Biochemistry</label>
             <label><input type="radio" name="level" value="pchem"> Physical chemistry</label>
           </div>
         </fieldset>
-        <p class="small muted glossary-hint">New to a method? Hover over it for a quick definition, or browse the <a href="glossary.html">glossary</a>.</p>
+        <a class="small" href="glossary.html">Chemistry glossary</a>
       </div>
     </section>
 
     <div class="wrap">
       <section class="topic" id="peptides">
+        <a class="change-course" href="#level-picker">Change course</a>
         <div class="topic-grid">
           <div>
             <h2>Peptide folding &amp; enhanced sampling</h2>
-            <p class="lv lv-gen">Proteins are long chains of amino acids that fold into specific shapes, and a protein's shape decides what it does. We study very short chains, only four amino acids long, that can bend back on themselves into a hairpin. Whether a chain bends depends mostly on the two amino acids at the bend. We use computer simulations to measure how much each choice favors the hairpin, and we plan to use what we learn to design small peptides that act as catalysts.</p>
-            <p class="lv lv-orgo">Short peptides that fold into β-hairpins are simple scaffolds for designing catalysts. Whether they fold depends heavily on the two residues at the turn. One long-standing design rule is about stereochemistry: putting D-proline, the mirror image of natural L-proline, at the turn should favor the hairpin. We compute the free-energy landscapes of these turns systematically, residue by residue, and use the results to test that rule.</p>
-            <p class="lv lv-biochem">β-Hairpins are the smallest units of β-sheet structure, and the turn that joins the two strands largely decides whether one forms. Natural proteins are built from L-amino acids, but putting D-proline at the turn is expected to favor the type I′ and II′ turns that hairpins need (the Haque–Gellman rule). We test that rule for every amino acid at the next position in the turn, and we plan to use the most stable turns to build small peptides that act as catalysts.</p>
-            <p class="lv lv-pchem">Whether a short peptide forms a hairpin is a question of free energy: the hairpin population follows from the free-energy difference between folded and unfolded states. Folding is too slow to sample by brute force, so we use OPES, an enhanced-sampling method that adds a bias potential along the turn backbone dihedrals and then reweights the trajectory to recover unbiased Boltzmann populations. We are also testing whether machine-learned collective variables capture the slow degrees of freedom better than hand-picked angles.</p>
+            <p class="lv lv-gen">We study short chains of four amino acids called peptides. Some fold back on themselves like a hairpin. We use simulations to see how often a peptide folds when we change the two amino acids at the bend.</p>
+            <p class="lv lv-orgo">We study how the stereochemistry of proline affects peptide folding. D-proline and L-proline are mirror images. We test whether a peptide forms a β-hairpin more often with D-proline at the turn than with L-proline.</p>
+            <p class="lv lv-biochem">The Haque–Gellman rule predicts that D-proline favors the type I′ and II′ turns found in β-hairpins. We test how the identity of the residue following proline affects this preference.</p>
+            <p class="lv lv-pchem">We calculate the free-energy difference between folded and unfolded tetrapeptides. We use OPES to bias the backbone dihedral angles at the turn, then reweight each trajectory to estimate the equilibrium population of β-hairpins.</p>
             <div class="project" id="hairpin">
+              <a class="change-course" href="#level-picker">Change course</a>
               <h4>β-Hairpin turn control in tetrapeptides</h4>
-              <p class="small muted lv lv-gen">We try all 20 amino acids in one spot on the chain, each paired with two forms of proline that are mirror images of each other, and compare how often each chain forms a hairpin. We check the method on a longer, well-studied hairpin peptide that has been measured in the lab.</p>
-              <p class="small muted lv lv-orgo">A survey of Val-Xaa-Xaa-Leu tetrapeptides comparing D-proline and L-proline turns across all 20 residues, with replicate simulations and validation against a tryptophan-zipper hairpin with experimental data.</p>
-              <p class="small muted lv lv-biochem">Val–Pro–Xaa–Leu tetrapeptides with D- or L-proline at the turn and each of the 20 amino acids as Xaa. D- and L-alanine controls test whether the effect is specific to proline or holds for any D-amino acid, and TrpZip4, a tryptophan-zipper hairpin with experimental data, checks the approach.</p>
-              <p class="small muted lv lv-pchem">Two-CV OPES on the turn dihedrals (φ₂, ψ₃) for 40 tetrapeptides in explicit water, in replicate runs, with hairpin populations taken from reweighted free-energy surfaces. Follow-ups test OPES multithermal sampling, which covers a range of temperatures in one run, and Deep-TICA collective variables, which a neural network learns from the slowest motions in the data.</p>
+              <p class="small muted lv lv-gen">We put one of two mirror images of an amino acid called proline at the bend. For each form of proline, we try 20 different amino acids next to it. We also compare our simulations of a longer peptide with experimental measurements.</p>
+              <p class="small muted lv lv-orgo">In Val–Pro–Xaa–Leu, we vary the configuration of proline and use each of the 20 standard amino acids at Xaa. We repeat each simulation and check our method against experimental data for a longer peptide, TrpZip4.</p>
+              <p class="small muted lv lv-biochem">We compare Val–Pro–Xaa–Leu peptides with D- or L-proline and each of the 20 standard amino acids at Xaa. Replacing proline with D- or L-alanine lets us test whether the effect depends on proline. We check our simulations against measurements for TrpZip4.</p>
+              <p class="small muted lv lv-pchem">We run replicate simulations of 40 tetrapeptides in explicit water using φ₂ and ψ₃ as collective variables. We are testing collective variables learned by Deep-TICA as alternatives to these angles. We also test multithermal OPES to sample a range of temperatures.</p>
             </div>
           </div>
           <dl>
@@ -42,26 +43,29 @@
       </section>
 
       <section class="topic" id="biochar">
+        <a class="change-course" href="#level-picker">Change course</a>
         <div class="topic-grid">
           <div>
             <h2>Biochar &amp; PFAS</h2>
-            <p class="lv lv-gen">PFAS, often called “forever chemicals,” are human-made compounds that barely break down and now turn up in drinking water. Biochar is a cheap, charcoal-like material made by heating plant waste, and it can soak some PFAS out of water, but how well it works varies a lot from study to study. We build models of biochar atom by atom and simulate PFAS molecules sticking to it, to find out which features of the biochar matter most.</p>
-            <p class="lv lv-orgo">Biochar, a charcoal-like material made from organic waste, can remove PFAS (“forever chemicals”) from water, but how well it works varies widely. PFAS such as PFOA pair a fluorinated, water-repelling tail with a charged carboxylate or sulfonate head, so they can stick to biochar's flat aromatic carbon and to its oxygen-containing functional groups in different ways. We build molecular models of biochar from measurable properties and simulate how PFAS bind, to separate the effects of pore size, surface chemistry and water chemistry.</p>
-            <p class="lv lv-biochem">PFAS stick to biochar through the same forces that hold a ligand in a protein's binding pocket: the hydrophobic effect, electrostatics and hydrogen bonding. Reported uptake varies widely because pore size, surface oxygen groups, pH and dissolved cations such as Ca²⁺ change together in experiments. We build biochar models from measurable composition and simulate PFOA, PFOS and PFBS binding so that each factor can be varied on its own.</p>
-            <p class="lv lv-pchem">Reported PFAS uptake on biochar varies widely because pore size, surface oxygen chemistry, pH and dissolved cations change together in experiments. We generate biochar models from measurable composition (H/C and O/C ratios, defects, functional groups and slit-pore widths) for different production temperatures, then use molecular dynamics with enhanced sampling to compute how strongly PFOA, PFOS and PFBS bind (their binding free energies) as each factor changes on its own.</p>
+            <p class="lv lv-gen">Heating plant waste with little oxygen produces a charcoal-like material called biochar. Some water contaminants called PFAS stick to its surface. We change the size of the pores in our models to see how that affects how strongly PFAS stick to the surface.</p>
+            <p class="lv lv-orgo">We study how PFAS bind to biochar, a carbon-rich material made by heating organic waste. PFOA has a carboxylate head group, while PFOS and PFBS have sulfonate head groups. We simulate how these groups and the fluorinated tails interact with the biochar surface.</p>
+            <p class="lv lv-biochem">We study how electrostatic interactions, hydrogen bonding and the hydrophobic effect contribute to PFAS adsorption. In simulations we can change the concentration of calcium ions while keeping pore size and surface chemistry fixed.</p>
+            <p class="lv lv-pchem">We calculate adsorption free energies for PFOA, PFOS and PFBS using molecular dynamics and enhanced sampling. We vary pore width, surface oxygen content and solution conditions independently to separate their contributions to adsorption.</p>
             <div class="project" id="biochar-simulator">
+              <a class="change-course" href="#level-picker">Change course</a>
               <h4>Biochar-Simulator</h4>
-              <p class="small muted lv lv-gen">Software we wrote that builds a model of biochar from a few numbers chemists can measure, such as how much hydrogen and oxygen it contains, so anyone can simulate it.</p>
-              <p class="small muted lv lv-orgo">Generates biochar structures from carbon count, H/C and O/C ratios, defects, functional groups and pore geometry, with force-field files ready for GROMACS.</p>
-              <p class="small muted lv lv-biochem">Builds biochar structures from measurable properties (H/C and O/C ratios, functional groups and pore size) and writes the files a molecular dynamics program needs, the same preparation a protein structure goes through before it is simulated. Available as <code>biochar</code> on PyPI and conda-forge.</p>
-              <p class="small muted lv lv-pchem">Builds biochar structures from carbon count, H/C and O/C ratios, defects, functional groups and pore geometry, assigns OPLS-AA atom types and charges, checks valence and composition, and writes GROMACS-ready topologies. Available as <code>biochar</code> on PyPI and conda-forge.</p>
+              <p class="small muted lv lv-gen">We wrote a program that builds a model of biochar using measurements such as the amounts of hydrogen and oxygen in a sample.</p>
+              <p class="small muted lv lv-orgo">Our software builds biochar models from H/C and O/C ratios, functional groups, defects and pore dimensions. It also writes the files needed to simulate each structure in GROMACS.</p>
+              <p class="small muted lv lv-biochem">We use measured H/C and O/C ratios to build models with specified functional groups and pore sizes. The program prepares each structure for molecular dynamics.</p>
+              <p class="small muted lv lv-pchem">Biochar-Simulator generates structures with specified H/C and O/C ratios, defects, functional groups and pore geometry. It assigns OPLS-AA atom types and charges, checks valence and composition, and writes GROMACS topologies.</p>
             </div>
             <div class="project" id="pfas">
+              <a class="change-course" href="#level-picker">Change course</a>
               <h4>PFAS adsorption on biochar</h4>
-              <p class="small muted lv lv-gen">Simulations of three common PFAS molecules on biochar made at different temperatures, to see which kinds of biochar hold on to them best.</p>
-              <p class="small muted lv lv-orgo">Molecular dynamics of PFOA, PFOS and PFBS on biochar surfaces made at different production temperatures.</p>
-              <p class="small muted lv lv-biochem">PFOA, PFOS and PFBS differ in chain length and in their charged head group (carboxylate or sulfonate). Simulating all three on biochar made at production temperatures from 300 to 700 °C separates the role of the hydrophobic tail from the role of the charged head.</p>
-              <p class="small muted lv lv-pchem">PFOA, PFOS and PFBS on biochar surfaces modeled for production temperatures from 300 to 700 °C, with slit pores of several widths. The PFOA parameters are validated on a graphene test system first; the production runs then compare binding across temperature, surface oxygen content and solution conditions.</p>
+              <p class="small muted lv lv-gen">We compare three PFAS compounds on models of biochar made at different temperatures.</p>
+              <p class="small muted lv lv-orgo">We simulate PFOA, PFOS and PFBS on models of biochar produced at different temperatures.</p>
+              <p class="small muted lv lv-biochem">We compare PFOS with PFBS to study the effect of chain length and PFOS with PFOA to study the head group. Our models represent biochar produced at temperatures from 300 to 700 °C.</p>
+              <p class="small muted lv lv-pchem">We check the PFOA parameters against a graphene test system. We then compare adsorption in slit pores of different widths using models of biochar produced at 300 to 700 °C.</p>
             </div>
           </div>
           <dl>
@@ -72,13 +76,14 @@
       </section>
 
       <section class="topic" id="catalysis">
+        <a class="change-course" href="#level-picker">Change course</a>
         <div class="topic-grid">
           <div>
             <h2>Catalysis &amp; degradable polymers</h2>
-            <p class="lv lv-gen">Most plastics last for centuries. One way to make plastics that can break down is to build them from ring-shaped molecules that a metal catalyst opens up and links into long chains. We study caprolactone, a ring of seven atoms, and a version of it that contains sulfur. Using quantum chemistry, we compare catalysts built around aluminum, yttrium and bismuth to work out why some work better than others. This work is a collaboration with colleagues in St. Thomas Chemistry.</p>
-            <p class="lv lv-orgo">Ring-opening polymerization turns cyclic esters (lactones) into polyesters. Thionolactones, where the carbonyl oxygen is replaced by sulfur, open a route to plastics that can break down. We use density functional theory to map how aluminum, yttrium and bismuth catalysts open caprolactone and thionocaprolactone rings, step by step, and why some catalysts work better than others. This work is a collaboration with colleagues in St. Thomas Chemistry.</p>
-            <p class="lv lv-biochem">The chemistry has parallels with metalloenzymes that cut esters: a metal center binds and activates a carbonyl group so that it can be attacked. We map, step by step, how aluminum, yttrium and bismuth catalysts open caprolactone and its sulfur analog, thionocaprolactone, locate the transition states and compare the energy barriers. The aim is to explain why some metals work better and to point our experimental collaborators in St. Thomas Chemistry toward catalysts for degradable plastics.</p>
-            <p class="lv lv-pchem">We compute the reaction pathways for ring-opening polymerization of ε-caprolactone and ε-thionocaprolactone by Al, Y and Bi complexes: monomer binding to the metal, the first transition state and the ring-opened intermediates. Transition states are connected to their minima by intrinsic reaction coordinate calculations, using the ωB97X-D functional with def2 basis sets and implicit solvent. The aim is to explain the differences between metals and point our experimental collaborators in St. Thomas Chemistry toward better catalysts for degradable thiopolyesters.</p>
+            <p class="lv lv-gen">To make a polymer, chemists can open small rings of atoms and link them into a chain. We work with other St. Thomas chemists to study how three metals help open the rings. We compare aluminum, yttrium and bismuth using quantum chemistry calculations.</p>
+            <p class="lv lv-orgo">Caprolactone is a cyclic ester. Replacing its carbonyl oxygen with sulfur gives thionocaprolactone. We use density functional theory to compare how aluminum, yttrium and bismuth catalysts open each ring during polymerization. We work with experimental chemists at St. Thomas.</p>
+            <p class="lv lv-biochem">A metal center can activate an ester for nucleophilic attack. We locate transition states for ring opening in caprolactone and its sulfur analog, thionocaprolactone. We compare the barriers for aluminum, yttrium and bismuth catalysts with our collaborators at St. Thomas.</p>
+            <p class="lv lv-pchem">We calculate barriers for ring opening of ε-caprolactone and ε-thionocaprolactone by Al, Y and Bi complexes using ωB97X-D, def2 basis sets and implicit solvent. We follow intrinsic reaction coordinates from each transition state to identify the connected minima. We collaborate with experimental chemists at St. Thomas on catalysts for degradable polymers.</p>
           </div>
           <dl>
             <dt>Methods</dt><dd><a class="term" href="glossary.html#dft">Density functional theory</a>; <a class="term" href="glossary.html#transition-state">transition-state searches</a>; <a class="term" href="glossary.html#irc">intrinsic reaction coordinates</a></dd>
@@ -88,13 +93,14 @@
       </section>
 
       <section class="topic" id="interfaces">
+        <a class="change-course" href="#level-picker">Change course</a>
         <div class="topic-grid">
           <div>
             <h2>Interfaces &amp; phase transfer</h2>
-            <p class="lv lv-gen">Some reactions need two ingredients that don't mix, like salt water and oil. A phase-transfer catalyst carries charged particles (ions) across the boundary between them so the reaction can happen. We simulate ions crossing that boundary to learn how the catalyst's structure makes the trip easier.</p>
-            <p class="lv lv-orgo">Phase-transfer catalysts move reactive ions between water and organic solvents. We study how ions cross that interface and how catalyst structure, such as the length of the catalyst's alkyl chains, changes the free energy of transfer.</p>
-            <p class="lv lv-biochem">Moving an ion out of water costs free energy because the ion loses its shell of water molecules, the same cost that ion channels and transporters in membranes must overcome. Phase-transfer catalysts lower that cost so ions can be carried into an organic solvent. We simulate ions crossing a water/organic interface to learn how catalyst structure, such as alkyl chain length, changes the cost.</p>
-            <p class="lv lv-pchem">We compute free energies of ion transfer across water/organic interfaces with molecular dynamics and enhanced sampling along collective variables built for interfaces, and use empirical valence bond models where bonds form or break. The aim is to connect phase-transfer catalyst structure, such as alkyl chain length, to the transfer free energy.</p>
+            <p class="lv lv-gen">An ion dissolved in water attracts water molecules. We simulate the ion as it moves from water into oil and study how a phase-transfer catalyst helps it cross the boundary.</p>
+            <p class="lv lv-orgo">Phase-transfer catalysts help ions move from water into an organic solvent. We vary the length of the catalyst’s alkyl chains and calculate how that change affects the free energy of ion transfer.</p>
+            <p class="lv lv-biochem">Water molecules form a hydration shell around an ion. Leaving water can disrupt this shell. We calculate how the alkyl chains of a phase-transfer catalyst affect the free energy of moving the ion into an organic solvent.</p>
+            <p class="lv lv-pchem">We use molecular dynamics and enhanced sampling to calculate ion transfer free energies across water–organic interfaces as a function of catalyst alkyl chain length. We use empirical valence bond models for reactions that involve bond formation or cleavage.</p>
           </div>
           <dl>
             <dt>Methods</dt><dd><a class="term" href="glossary.html#molecular-dynamics">Molecular dynamics</a>; <a class="term" href="glossary.html#evb">empirical valence bond models</a>; <a class="term" href="glossary.html#collective-variable">interface collective variables</a></dd>

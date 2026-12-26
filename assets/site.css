@@ -150,17 +150,34 @@ details summary { cursor: pointer; font-weight: 600; }
 .group-photo figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 @media (max-width: 860px) { .group-grid { grid-template-columns: 1fr; gap: 20px; } }
 
-/* Research-page reading level (assets/levels.js). Without JS the organic-chemistry text shows. */
-.level-picker { margin: 20px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-alt); max-width: 62ch; }
-/* Floating the legend keeps it inside the box instead of on the top border */
-.level-picker legend { float: left; width: 100%; padding: 0; margin: 0 0 10px; font-size: 14px; font-weight: 600; }
-.level-options { clear: both; display: flex; flex-wrap: wrap; gap: 8px; }
-.level-options label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: 15px; cursor: pointer; }
-.level-options label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+/* Research course selector */
+.research-head { padding-top: 25px; }
+.level-picker { min-width: 0; margin: 16px 0 8px; padding: 18px 22px 22px; border: 0; border-left: 5px solid var(--accent); border-radius: var(--radius); background: var(--accent-soft); }
+.level-picker legend { float: left; width: 100%; padding: 0; margin: 0; font-size: 21px; font-weight: 600; line-height: 1.3; }
+.level-picker .hint { clear: both; margin: 0 0 14px; padding-top: 5px; }
+.level-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.level-options label { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 12px; min-height: 48px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--bg); color: var(--accent); font-size: 15px; font-weight: 600; cursor: pointer; }
+.level-options label:has(input:checked) { background: var(--accent); color: white; }
 .level-options input { accent-color: var(--accent); margin: 0; }
+.level-options input:checked { accent-color: white; }
 .level-options label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.change-course { display: inline-block; margin-bottom: 8px; font-size: 14px; }
+.project:not(:target) .change-course { display: none; }
+@media (max-width: 855px) {
+  .level-options { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 540px) {
+  .research-head { padding-top: 16px; }
+  .level-picker { padding: 14px; }
+  .level-picker legend { font-size: 19px; }
+  .level-picker .hint { font-size: 15px; }
+  .level-options label { padding: 6px; font-size: 14px; line-height: 1.25; justify-content: start; }
+}
+@media (max-width: 350px) {
+  .level-options { grid-template-columns: 1fr; }
+}
 .lv { display: none; }
-html:not([data-level]) .lv-orgo,
+html:not([data-level]) .lv-gen,
 html[data-level="gen"] .lv-gen,
 html[data-level="orgo"] .lv-orgo,
 html[data-level="biochem"] .lv-biochem,
@@ -169,7 +186,6 @@ html[data-level="pchem"] .lv-pchem { display: block; }
 /* Glossary terms on the research page (assets/glossary.js) and the glossary page */
 a.term { color: inherit; text-decoration: underline dotted var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 a.term:hover, a.term:focus-visible { color: var(--accent); }
-.glossary-hint { margin-top: 10px; }
 .glossary-tip { position: absolute; z-index: 20; max-width: 320px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); box-shadow: 0 6px 20px rgba(21, 24, 28, 0.14); font-size: 14px; line-height: 1.45; }
 .glossary-tip strong { display: block; margin-bottom: 2px; }
 .glossary-tip-more { display: block; margin-top: 6px; color: var(--accent); font-size: 13px; }
